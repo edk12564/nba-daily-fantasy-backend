@@ -85,6 +85,8 @@ class GachaControllerTest {
     private com.picknroll.demo.services.NbaScheduleService nbaScheduleService;
     @MockBean
     private com.picknroll.demo.services.DiscordPlayerGuildServices discordPlayerGuildServices;
+    @MockBean
+    private com.picknroll.demo.services.NotificationOptInServices notificationOptInServices;
 
     @BeforeEach
     void setUp() {

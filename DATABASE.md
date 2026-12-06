@@ -149,3 +149,33 @@ DROP TABLE IF EXISTS gacha_user_skins;
 DROP TABLE IF EXISTS gacha_user_wallet;
 DROP TABLE IF EXISTS gacha_skins;
 ```
+
+## Notification opt-in (additive)
+
+Morning personal DMs (yesterday result + lock reminder) for users who User-Install the app. The bot reads this table directly. Activity routes: `GET` / `PUT /api/activity/notifications`.
+
+### Apply SQL
+
+```sql
+CREATE TABLE IF NOT EXISTS notification_opt_in (
+  discord_player_id TEXT PRIMARY KEY,
+  enabled_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_dm_error     TEXT
+);
+```
+
+### Verify
+
+```sql
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = 'public'
+  AND table_name = 'notification_opt_in'
+ORDER BY ordinal_position;
+```
+
+### Rollback
+
+```sql
+DROP TABLE IF EXISTS notification_opt_in;
+```

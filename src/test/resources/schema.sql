@@ -114,6 +114,12 @@ CREATE TABLE gacha_token_grants (
     UNIQUE (discord_player_id, reason, period_key)
 );
 
+CREATE TABLE notification_opt_in (
+    discord_player_id TEXT PRIMARY KEY,
+    enabled_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+    last_dm_error     TEXT
+);
+
 -- Insert test data
 
 -- Teams

@@ -77,7 +77,7 @@ Gacha pull / wallet / inventory resolve the actor from JWT claim `id` (same idea
 
 ## Database expectations
 
-Primary tables are `teams`, `nba_players`, `daily_roster`, `is_locked`, `discord_player_guilds`, and `discord_channels`, plus gacha: `gacha_skins`, `gacha_user_wallet`, `gacha_user_skins`, `gacha_token_grants`.
+Primary tables are `teams`, `nba_players`, `daily_roster`, `is_locked`, `discord_player_guilds`, and `discord_channels`, plus gacha: `gacha_skins`, `gacha_user_wallet`, `gacha_user_skins`, `gacha_token_grants`, and `notification_opt_in` (morning DM opt-in; `GET`/`PUT /api/activity/notifications`).
 
 - `daily_roster` key: `(discord_player_id, date, position)`.
 - The player loader requires a unique key on `(nba_player_id, date)`.
@@ -96,7 +96,7 @@ Still required before launch:
 
 1. Verify the corrected datasource URL and UTC database session timezone in the deployment environment.
 2. Load and validate 2026-27 lock rows, daily players, live NBA box scores, persisted scoring, and guild/global leaderboard isolation. Opening night, October 20, 2026, stays closed until the loaders have written that date's `is_locked` and `nba_players` rows.
-3. Leave slash commands retired unless the complete signed interaction flow is restored. `InteractionsController.java` is commented out and signature verification is a stub.
+3. Slash commands stay retired. Prod global commands were cleared with `scripts/deletecommands.py` (keeps Activity `/launch` entry point). Do not re-run the old register scripts (removed). `InteractionsController.java` remains commented out.
 4. Keep `DATABASE.md` synchronized with production and the loader SQL.
 
 ## Deployment

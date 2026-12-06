@@ -57,9 +57,8 @@ src/main/java/com/bigschlong/demo/ <br><br>
    VITE_DISCORD_CLIENT_ID=discord_client_id
    DISCORD_CLIENT_SECRET=discord_secret
    ```
-3. Setup slash commands using /scripts or make your own 
-4. Deploy and Run
-5. Watch the magic happen
+3. Deploy and Run
+4. Watch the magic happen
 
 # Database
 The app expects a PostgreSQL database. It'll validate the schema on startup, so make sure your tables are set up correctly.
@@ -77,20 +76,15 @@ The app expects a PostgreSQL database. It'll validate the schema on startup, so 
 - `POST /api/activity/token` - Discord OAuth token exchange
 - `GET /discord-players/{id}/roster` - Get roster by Discord ID
 
-# Discord Bot Commands
+# Discord commands
 
-The bot includes several prebuilt slash commands:
-- `/setroster` - Set your daily lineup
-- `/myroster` - View your current roster
-- `/leaderboard` - See who's winning (and losing)
-- `/viewplayers` - Browse available players by position
+Slash commands are retired. The live product is the Discord Activity. Use
+`scripts/deletecommands.py` to clear registered commands if any reappear.
+Discord keeps the Activity Primary Entry Point (`/launch`) so the Activity can
+still launch.
 
 # Deploy
 `terraform apply -replace null_resource.setup_instance # to just deploy new change no terraform changes `
-
-# Scripts
-
-The `scripts/` folder contains Python utilities for setting your Discord slash commands. Feel free to add your own!
 
 # Discord Activities Frontend Integration
 
